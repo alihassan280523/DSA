@@ -164,4 +164,27 @@ public class SinglyLinkedList {
         }
         System.out.println("\n");
     }
+
+    public void sortLinkedList(){
+        Node current=head;
+        Node itr=null;
+        Object temp;
+
+        while(current.next!=null){
+            itr=current.next;
+
+            while(itr!=null){
+                if(((int)current.value>(int)itr.value)){
+                    temp=itr.value;
+                    itr.value=current.value;
+                    current.value=temp;
+                }
+                
+                itr=itr.next;
+            }
+
+            current=current.next;
+
+        }
+    }
 }

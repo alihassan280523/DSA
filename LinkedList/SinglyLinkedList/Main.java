@@ -26,5 +26,20 @@ public class Main {
 
         list.removeAt(3);
         list.print();
+
+        SinglyLinkedList list2=new SinglyLinkedList();
+
+        list2.insertAtEnd(5);
+        list2.insertAtEnd(2);
+        list2.insertAtEnd(4);
+        list2.insertAtEnd(3);
+        list2.insertAtEnd(1);
+
+        list2.print();
+        list2.sortLinkedList();
+        list2.print();
+
+        list.sortLinkedList();
+        list.print();
     }
 }
