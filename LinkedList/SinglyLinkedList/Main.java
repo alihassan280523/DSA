@@ -41,5 +41,11 @@ public class Main {
 
         list.sortLinkedList();
         list.print();
+
+        list2.reverseList();
+        list2.print();
+
+        list.reverseList();
+        list.print();
     }
 }

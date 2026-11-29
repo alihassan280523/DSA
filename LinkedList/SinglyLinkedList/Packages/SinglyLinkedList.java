@@ -187,4 +187,25 @@ public class SinglyLinkedList {
 
         }
     }
+
+    public void reverseList(){
+        Node start=head;
+        Node end=tail;
+        Node t;
+        Object temp;
+
+        while(start!=end&&end.next!=start){
+            t=start;
+            while(t.next!=end){
+                t=t.next;
+            }
+
+            temp=start.value;
+            start.value=end.value;
+            end.value=temp;
+
+            end=t;
+            start=start.next;
+        }
+    }
 }
