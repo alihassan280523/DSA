@@ -1,6 +1,5 @@
 package Packages;
 
-import java.util.ArrayDeque;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -81,5 +80,51 @@ public class BinaryTree {
                 }
             }
         }
+    }
+
+    public int countLeaves(Node root){
+        if(root==null){
+            return 0;
+        }
+
+        int count=0;
+
+        if(root.left==null&&root.right==null){
+            count++;
+            return count;
+        }
+        else{
+            count+=countLeaves(root.left);
+            count+=countLeaves(root.right);
+        }
+
+        
+        return count;
+
+
+    }
+
+
+    public int countNodes(Node root){
+        if(root==null){
+            return 0;
+        }
+
+        int leftNodes=countNodes(root.left);
+        int rightNodes=countNodes(root.right);
+
+        return leftNodes+rightNodes+1;
+    }
+
+
+    public int sumOfNodes(Node root){
+        if(root==null){
+            return 0;
+        }
+
+        int leftSum=sumOfNodes(root.left);
+        int rightSum=sumOfNodes(root.right);
+
+        return leftSum+rightSum+root.data;
     }
 }
