@@ -1,5 +1,6 @@
 package Packages;
 
+import java.util.ArrayDeque;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -127,4 +128,90 @@ public class BinaryTree {
 
         return leftSum+rightSum+root.data;
     }
+
+    // public int heightOfTree(Node root){
+    //     if(root==null){
+    //         return -1;
+    //     }
+
+    //     int count=0;
+
+    //     Queue<Node> queue=new LinkedList<>();
+
+    //     queue.add(root);
+    //     queue.add(null);
+
+    //     Node currNode;
+    //     while(!queue.isEmpty()){
+    //         currNode=queue.remove();
+            
+    //         if(currNode==null){
+    //             count++;
+
+    //             if(!queue.isEmpty()){
+    //                 queue.add(null);
+    //             }
+    //         }
+    //         else{
+                
+    //             if(currNode.left!=null){
+    //                 queue.offer(currNode.left);
+    //             }
+    //             if(currNode.right!=null){
+    //                 queue.offer(currNode.right);
+    //             }
+    //         }
+    //     }
+
+    //     return count;
+    // }
+
+    public int heightOfTree(Node root){
+        if(root==null){
+            return 0;
+        }
+
+        int leftSubtreeHeight=heightOfTree(root.left);
+        int rightSubtreeHeight=heightOfTree(root.right);
+
+        if(leftSubtreeHeight>rightSubtreeHeight){
+            return leftSubtreeHeight+1;
+        }
+        else{
+            return rightSubtreeHeight+1;
+        }
+    }
+
+    // public int diameter(Node root){
+
+    //     if(root==null){
+    //         return 0;
+    //     }
+
+    //     int diam1=diameter(root.left);
+    //     int diam2=diameter(root.right);
+    //     int diam3=heightOfTree(root.left)+heightOfTree(root.right)+1;
+
+    //     return Math.max(diam1,Math.max(diam2, diam3));
+    // }
+
+    public TreeInfo diameter(Node root){
+        if(root==null){
+            return new TreeInfo(0,0);
+        }
+
+        TreeInfo left=diameter(root.left);
+        TreeInfo right=diameter(root.right);
+
+        int myHeight=Math.max(left.height,right.height)+1;
+
+        int diam1=left.diameter;
+        int diam2=right.diameter;
+        int diam3=left.height+right.height+1;
+
+        int myDiam=Math.max(diam1,Math.max(diam2,diam3));
+
+        return new TreeInfo(myHeight, myDiam);
+    }
+
 }

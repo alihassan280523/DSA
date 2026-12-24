@@ -18,5 +18,8 @@ public class Main {
         System.out.println(tree.countLeaves(root));
         System.out.println(tree.countNodes(root));
         System.out.println(tree.sumOfNodes(root));
+
+        System.out.println(tree.heightOfTree(root));
+        System.out.println(tree.diameter(root).diameter);
     }
 }
