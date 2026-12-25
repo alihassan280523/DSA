@@ -1,6 +1,5 @@
 package Packages;
 
-import java.util.ArrayDeque;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -212,6 +211,87 @@ public class BinaryTree {
         int myDiam=Math.max(diam1,Math.max(diam2,diam3));
 
         return new TreeInfo(myHeight, myDiam);
+    }
+
+    public boolean isIdentical(Node root,Node subRoot){
+        if(root==null&&subRoot==null){
+            return true;
+        }
+
+        if(root==null||subRoot==null){
+            return false;
+        }
+
+        if(root.data==subRoot.data){
+            return isIdentical(root.left, subRoot.left)&&isIdentical(root.right, subRoot.right);
+        }
+
+        return false;
+       
+    }
+
+    public boolean isSubTree(Node root,Node subRoot){
+        if(subRoot==null){
+            return true;
+        }
+
+        if(root==null){
+            return false;
+        }
+
+        if(root.data==subRoot.data){
+            if(isIdentical(root, subRoot)){
+                return true;
+            }
+        }
+
+        return isSubTree(root.left, subRoot)||isSubTree(root.right, subRoot);
+    }
+
+    public int sumOfNodes(Node root,int k){
+        if(root==null){
+            return 0;
+        }
+
+        int sum=0;
+        int level=1;
+
+        Queue<Node> list=new LinkedList<>();
+
+        list.add(root);
+        list.add(null);
+        Node temp;
+
+        while(!(list.isEmpty())&&level<=k){
+            temp=list.remove();
+
+            if(temp!=null){
+                if(level==k){
+                    sum+=temp.data;
+                }
+                else{
+                    if(temp.left!=null){
+
+                        list.offer(temp.left);
+                    }
+                    if(temp.right!=null){
+
+                        list.offer(temp.right);
+                    }
+                }
+
+            }
+            else{
+                if(!list.isEmpty()){
+                    list.add(null);
+                    level++;
+                }
+            }
+
+            
+        }
+
+        return sum;
     }
 
 }

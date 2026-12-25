@@ -1,6 +1,3 @@
-import java.util.ArrayList;
-import java.util.HashMap;
-
 import Packages.*;
 
 public class Main {
@@ -21,5 +18,6 @@ public class Main {
 
         System.out.println(tree.heightOfTree(root));
         System.out.println(tree.diameter(root).diameter);
+        System.out.println(tree.sumOfNodes(root, 2));
     }
 }
