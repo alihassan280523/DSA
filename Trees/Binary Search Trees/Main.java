@@ -3,7 +3,7 @@ import Packages.*;
 public class Main {
     public static void main(String[] args) {
 
-        int[] arr={5,1,3,4,2,7};
+        int[] arr={8,5,3,1,4,6,10,11,14};
 
         Node root=null;
         BinarySearchTree bst=new BinarySearchTree();
@@ -12,12 +12,16 @@ public class Main {
             root=bst.insert(root, arr[i]);
         }
 
+        // bst.inOrderTraversal(root);
+        // if(bst.search(root, 4)){
+        //     System.out.println("Key found");
+        // }
+        // else{
+        //     System.out.println("Key not found");
+        // }
+
         bst.inOrderTraversal(root);
-        if(bst.search(root, 4)){
-            System.out.println("Key found");
-        }
-        else{
-            System.out.println("Key not found");
-        }
+        System.out.println();
+        bst.printInRange(root, 4, 10);
     }
 }

@@ -48,4 +48,61 @@ public class BinarySearchTree {
 
 
     }
+
+    public Node delete(Node root,int value){
+        if(root==null){
+            return null;
+        }
+
+        if(root.data>value){
+            root.left=delete(root.left,value);
+        }
+        else if(root.data<value){
+            root.right=delete(root.right,value);
+        }
+        else{
+            if(root.left==null&&root.right==null){
+                return null;
+            }
+            else if(root.left==null){
+                return root.right;
+            }
+            else if(root.right==null){
+                return root.left;
+            }
+            else{
+                Node IS=inOrderSuccessor(root.right);
+                root.data=IS.data;
+                root.right=delete(root.right,IS.data);
+            }
+        }
+
+        return root;
+    }
+
+    public Node inOrderSuccessor(Node root){
+        while(root.left!=null){
+            root=root.left;
+        }
+
+        return root;
+    }
+
+    public void printInRange(Node root,int x,int y){
+        if(root==null){
+            return;
+        }
+
+        if(root.data>=x&&root.data<=y){
+            printInRange(root.left, x, y);
+            System.out.print(root.data+" ");
+            printInRange(root.right, x, y);
+        }
+        else if(root.data>=y){
+            printInRange(root.left, x, y);
+        }
+        else{
+            printInRange(root.right, x, y);
+        }
+    }
 }
