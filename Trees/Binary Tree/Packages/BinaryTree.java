@@ -173,12 +173,7 @@ public class BinaryTree {
         int leftSubtreeHeight=heightOfTree(root.left);
         int rightSubtreeHeight=heightOfTree(root.right);
 
-        if(leftSubtreeHeight>rightSubtreeHeight){
-            return leftSubtreeHeight+1;
-        }
-        else{
-            return rightSubtreeHeight+1;
-        }
+        return 1+Math.max(leftSubtreeHeight,rightSubtreeHeight);
     }
 
     // public int diameter(Node root){
